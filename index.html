@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Revive</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+        }
+
+        .box {
+            background: white;
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 10px;
+            border: none;
+        }
+
+        .result {
+            margin-top: 20px;
+            background: #e8f5e9;
+            padding: 10px;
+        }
+
+        img {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>♻️ E-Revive</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required><br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Result</h2>
+
+        <img src="{{ result.image }}" width="200">
+
+        <p><b>Reuse Level:</b> {{ result.level }}</p>
+        <p><b>Price:</b> ₹{{ result.price }}</p>
+
+        <h3>Nearby Shops</h3>
+        <ul>
+            {% for shop in result.shops %}
+            <li>{{ shop }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
